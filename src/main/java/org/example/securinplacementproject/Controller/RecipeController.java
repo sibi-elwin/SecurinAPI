@@ -5,6 +5,7 @@ import org.example.securinplacementproject.DTO.RecipeWrapper;
 import org.example.securinplacementproject.Model.RecipeEntity;
 import org.example.securinplacementproject.Service.RecipeService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.w3c.dom.stylesheets.LinkStyle;
 
@@ -25,17 +26,20 @@ public class RecipeController {
 
     @PostMapping("/addRecipe")
 
-    public RecipeEntity addRecipe(@RequestBody RecipeWrapper r){
-        return service.addRecipe(r);
+    public ResponseEntity<RecipeWrapper> addRecipe(@RequestBody RecipeWrapper r){
+        if(r.getPrepTime()==null || r.getCookTime()==null || r.getPrepTime()==null || r.getTitle()==null){
+            return  ResponseEntity.internalServerError().build();
+        }
+        return  ResponseEntity.ok(r);
     }
 
     @GetMapping("/all")
-    public List<RecipeEntity> getAll(){
-        return service.getAll();
+    public ResponseEntity<List<RecipeEntity>> getAll(){
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/all/sortByRating")
-    public List<RecipeEntity> getAllByRatings(@RequestParam int limit){
-        return service.getAllByRatings(limit);
+    public ResponseEntity<List<RecipeEntity>> getAllByRatings(@RequestParam int limit){
+        return ResponseEntity.ok(service.getAllByRatings(limit));
     }
 }
